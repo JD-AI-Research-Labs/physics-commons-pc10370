@@ -1,0 +1,8 @@
+tree constant between 3.209 and 3.210
+Fourier log bound per vertex < 0.0071015400
+required weight per shifted Gaussian < 0.001415552
+forest supports 1865
+block generating function < 0.717990577
+lower-tail rate > 0.007164624
+strip states 429
+upper-tail rate > 0.007279620
