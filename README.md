@@ -59,6 +59,22 @@ The increasing limit of killed toppling counts in an exhaustion is the infinite 
 
 At $r_+$ the stabilized height sum in a killed square is bounded by $R(X)$ by (15), since the class is unchanged. Its expected value divided by $N$ is thus at most $2.1995+o(1)$ by (14) and bounded heights. If the infinite system stabilized almost surely, its mean final height would equal $r_+$ by [Fey, Meester and Redig, Lemma 2.10](https://arxiv.org/pdf/0710.0939#page=9). The same mean would be approached by the killed averages. Indeed the count and its four neighbors' counts at a bulk site are sandwiched between those in a centered inscribed square and the infinite ones. The probability of any discrepancy vanishes as the distance to the boundary grows, and the final height is bounded. This is a contradiction. Monotonicity then gives both lattice bounds.
 
+## 4. A separate convergence criterion
+
+The [one-square argument](criterion.md) uses the **signed** toppling field $W_n$ carrying Poisson input to its recurrent representative in a wired square of radius $n$. Define
+$$
+     b_n(r)=\frac{\mathbb E_r W_n(0)}{T_n}
+       =r-\frac{\sum_z G_n(z)\mathbb E_r \sigma(X)(z)}{T_n}
+$$
+using the killed inverse Laplacian row $G_n$ at the center, its sum $T_n$ and the recurrent vector $\sigma(X)$. This gives two unconditional comparisons.
+
+* A negative $\liminf_n b_n(r)$ places the lattice threshold and all subsequential torus thresholds at or above $r$.
+* A positive $\limsup_n b_n(r)$ places all of them at or below $r$.
+
+Thus a failure of the proposed convergence requires a whole open interval on which the average recurrent density with these weights asymptotically matches the input density. On compact subintervals the error must be $O((\log n)/n)$ and even the maximum absolute signed count and the maximum ordinary toppling count must be $O(n\log n)$ except with arbitrarily small polynomial tails, with constants depending on the desired power. No global limit of $b_n$ is assumed. The possible interval is not excluded here.
+
+There is also a [finite test (27)](criterion.md#2-a-test-at-just-one-size) using one square and one point, with no free boundary conditions to optimize. A pass at one size gives exponentially small error in the volume at all sufficiently large sizes. This argument is independent of the numerical interval proof.
+
 ## Reproduction and credits
 
 Read [class.md](class.md), [trees.md](trees.md), then §§1–3 here. The [activity estimates](activity.md) require only (14) and the deterministic facts above. Run `python3 -IB -W error verify.py` with standard Python 3 to reproduce [check.txt](check.txt). The finite inequalities use integer or rational arithmetic, with floating point only for the printed summary. See [the work and audit record](log.md) and [licenses](LICENSE.md).
