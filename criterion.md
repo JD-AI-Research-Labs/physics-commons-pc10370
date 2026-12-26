@@ -162,3 +162,49 @@ $$
                   -A(n+1)^2+(n+1)\le-A n^2/2
 $$
 for a sufficiently large fixed small-square radius $n$. Thus in an unchanged square about a contact the local recurrent value for $X$ is at least $A n^2/2$ for the positive maximum case, or at most $-A n^2/2$ for the negative one. By (35), choose $n$ so that either event has probability at most $2^{-100}\delta^4$, uniformly on $J$. Then choose $H$ as in (31) with the additional maximum requirement on $v$. The same three contribution bounds following (32) give (36). The implications (34)–(36) are conditional on being in the possible discrepancy interval, and make no claim at an endpoint.
+
+## 6. An avalanche test for the possible interval
+
+Write $J=[a,b]\subset I$ and $N=|Q_n|=(2n+1)^2$. Sample $X$ at mean $r$, start at the recurrent representative $\sigma(X)$ and add **one** grain at an independent uniform vertex of $Q_n$. Let $A_n(r)$ be the expected total number of topplings and $J_n(r)$ the expected number of grains lost at the boundary, with expectations also over $X$. Then
+$$
+     \int_a^b A_n(r)\,dr\le C_J n\log n,\qquad
+     \int_a^b J_n(r)\,dr\le C_J\sqrt{\frac{\log n}{n}} .
+                                                                    \tag{37}
+$$
+Under the uniform law on recurrent representatives the corresponding single-addition means are of order $n^2$ and exactly one, respectively. Indeed addition acts as translation on the classes and preserves that law. Conservation gives mean loss one and mean counts by applying the inverse Laplacian to the uniform insertion vector. The exit-time bounds in (18), applied also in embedded central squares, give the order of the total.
+
+For (37), at a source $i$ the toppling vector is $\Delta_i W_n$ in the notation of §1, since stabilization of a recurrent configuration after addition is again recurrent. To see the latter, in a subset containing toppled vertices, use the earliest last toppling among them if all vertices in the subset toppled. Otherwise use allowedness among the untoppled vertices in the subset and count the additional grains from each toppled neighbor. The new class identifies the terminal vector. Thus by Poisson differentiation
+$$
+      N A_n(r)=\frac{d}{dr}\sum_x\mathbb E_r W_n(x),\qquad
+      N J_n(r)=\frac{d}{dr}\sum_x\mathbb E_r (D_n W_n)(x).
+$$
+Integrate and use (34) for the first bound. For the second, put $m(x)=\mathbb E_b W_n(x)-\mathbb E_a W_n(x)$. We have $\|m\|_\infty\le C_J n\log n$ and $\|D_n m\|_\infty\le6$ by the definition of $W_n$. Use a cutoff equal to one except within distance $h=\lceil\sqrt{n\log n}\rceil$ of the boundary, equal to zero at the boundary, and with second differences bounded by $C/h^2$. For instance take the product of the four face factors $\psi(d/h)$ where $d$ is the distance to the external face and $\psi$ is a fixed smooth function equal to zero on $(-\infty,0]$ and one on $[1,\infty)$. The discrepancy between the total and cutoff-weighted sum of $D_n m$ is $O(nh)$. Move $D_n$ to the cutoff by symmetry. Its absolute sum is $O(n/h)$, proving (37).
+
+In particular for almost every $r\in I$ along $n=2^k$ the bounds $A_n(r)=O_r(n(\log n)^3)$ and $J_n(r)=O_r(n^{-1/2}(\log n)^{5/2})$ hold, by summability of the exceptional measures from (37) and a countable compact exhaustion. The mean bounds in (37) concern integration over densities. We do not infer them pointwise for every $r$ from this calculation.
+
+## 7. Both outcomes on the torus
+
+There is a pointwise consequence throughout each compact $J\subset I$. If $p_L(r)$ denotes the **failure** probability under independent Poisson inputs on the square torus of side $L$, then
+$$
+    \min\{p_L(r),1-p_L(r)\}
+                \ge \exp\big(-C_J L^{3/2}\sqrt{\log L}\big)
+                         \quad(r\in J,\ L\text{ sufficiently large}).          \tag{38}
+$$
+Thus neither outcome can have a volume-exponential upper bound, whichever threshold is larger.
+
+First consider a wired square $Q_n$. With probability at least $1/2$, for all large $n$ and uniformly in $r\in J$, both $W_n$ and the ordinary counts $u_n$ have absolute values at most
+$$
+                K=C_J\sqrt{n\log n}
+$$
+on the sites immediately inside its four sides. Here is a proof. By (35) both suprema on the full square are at most $C_J n\log n$ with probability tending to one. Put $h=\lceil\sqrt{n\log n}\rceil$. At any of the indicated vertices $x$ use (18) for the walk stopped on leaving $Q_h(x)\cap Q_n$. Its expected lifetime is $O(h)$ by stopping the lazy normal coordinate on exiting a one-dimensional interval, starting one step from its endpoint. The chance of reaching the exterior of $Q_h(x)$ before killing is $O(1/h)$ by stopping squared displacement minus elapsed time. The boundary contribution is thus at most $C_J n\log n/h$. The inverse row has sum $O(h)$ and entries bounded by an absolute constant, since expected visits to $x$ are at most four by the chance of immediate exit on each visit, and the Green function is symmetric. Because both Laplacians are bounded in absolute value by $X+3$, the potential term is bounded by $C h$ except with probability $C e^{-c h}$ by the Poisson exponential moment at bounded weights of total $O(h)$. A union bound over the boundary proves the claim.
+
+Embed an odd square $Q_n$ in the torus, with the other $B=L-2n-1$ coordinates along each axis making a band. Choose $B$ of order $\sqrt{L\log L}$, adjusting parity and the constant so that $B>4K+10$ and $n\asymp L$. The exterior of the square is the union of the two bands. For a coordinate in a band let $d\in\{1,\ldots,B\}$ be its index from one end. Work on the event of the preceding boundary estimate.
+
+* With the exterior empty, set $m=\lceil K\rceil+1$ and use the proposed counts $u_n+m^2$ in $Q_n$. Outside take
+$$
+      v=\big(m+1-\max_j \min(d_j,B+1-d_j)\big)_+^2 ,
+$$
+  where the maximum uses coordinates in their bands. The immediate exterior has value $m^2$, so the square's new terminal heights are unchanged. Outside, $D v\ge-2$. Indeed at a point use the minimizing one-coordinate profile of the squared positive parts. Neighbors have at most its continued values. At a first row next to the square, the continuation into the square is $(m+1)^2$, at least the prescribed count there. The second differences of the profile in the band are at most two, including where it becomes zero. This supplies a nonnegative integer stabilizing bound on the torus.
+* If every exterior input is at least five, assume for contradiction that there are stabilizing counts $u$, and put $a_0=\min_{\rm exterior}u$. By (25) we have $u-a_0\ge W_n$ in $Q_n$, so just inside the boundary $u-a_0\ge-K$. On each entire band $D u\ge2$ by stability. Compare with the function $d(B+1-d)-K$, whose Laplacian is two in the band and which equals $-K$ on the two external rows at $d=0,B+1$. The other coordinate is periodic. On those rows $u-a_0\ge-K$ by the inner bound or by being exterior to $Q_n$. The minimum principle gives $u-a_0\ge B-K>0$ throughout the band. Together the bands contradict the exterior minimum.
+
+The forced exterior conditions are independent of the inner square and each costs at most an exponential in $O(L B)$ in reciprocal probability, since $J$ is compact inside $(0,3)$. This proves (38).

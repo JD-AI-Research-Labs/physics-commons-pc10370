@@ -75,6 +75,8 @@ Thus a failure of the proposed convergence requires a whole open interval on whi
 
 There is also a [finite test (27)](criterion.md#2-a-test-at-just-one-size) using one square and one point, with no free boundary conditions to optimize. A pass at one size gives exponentially small error in the volume at all sufficiently large sizes. This argument is independent of the numerical interval proof.
 
+Two further [necessary conditions in §§6–7](criterion.md#6-an-avalanche-test-for-the-possible-interval) concern such a discrepancy interval. The mean loss at the sink after one uniform addition to the Poisson recurrent representative would tend to zero when averaged over any fixed compact interval inside it. In contrast, the mean for a uniform recurrent configuration is one. On every large torus at each density in the interval, **both** stabilization and failure would have probability at least $\exp(-C L^{3/2}\sqrt{\log L})$, with $C$ locally uniform in that density.
+
 ## Reproduction and credits
 
 Read [class.md](class.md), [trees.md](trees.md), then §§1–3 here. The [activity estimates](activity.md) require only (14) and the deterministic facts above. Run `python3 -IB -W error verify.py` with standard Python 3 to reproduce [check.txt](check.txt). The finite inequalities use integer or rational arithmetic, with floating point only for the printed summary. See [the work and audit record](log.md) and [licenses](LICENSE.md).
